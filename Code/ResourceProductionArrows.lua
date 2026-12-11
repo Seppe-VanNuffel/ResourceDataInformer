@@ -15,7 +15,7 @@
 local THRESHOLD_HIGH = 30
 local THRESHOLD_MODERATE = 10
 local NOTIFICATION_POLL_INTERVAL = 1000
-local NOTIFICATION_IMAGE = "UI/Icons/Notifications/New/placeholder.tga"
+local NOTIFICATION_IMAGE = "UI/IconsRemaster/Notifications/placeholder.png"
 
 local NOTIFICATION_RESOURCES = {
     "Metals",
@@ -82,23 +82,22 @@ end
 local function ShowThresholdNotification(resource, amount, threshold)
     local rule = GetNotificationRule(resource)
     local comparison = rule.direction == "under" and "is at or under" or "has reached"
-    AddCustomOnScreenNotification(
-        "ProductionOverUnder_" .. resource,
-        T(100002000000, "Resource threshold reached"),
-        T{
+    -- An empty id creates an ad-hoc notification without a preset
+    AddNotification("", {
+        Title = T(100002000000, "Resource threshold reached"),
+        Text = T{
             100002000001,
             "<resource> <comparison> <amount> stored.",
-            resource = resource,
-            comparison = comparison,
+            resource = Untranslated(resource),
+            comparison = Untranslated(comparison),
             amount = math.floor(amount),
         },
-        NOTIFICATION_IMAGE,
-        nil,
-        {
-            expiration = 10000,
-            close_on_read = true,
-        }
-    )
+        Image = NOTIFICATION_IMAGE,
+        GameTime = false,
+        Expiration = 10000,
+        CloseOnRead = true,
+        PressAction = "dismiss",
+    })
 end
 
 
@@ -236,9 +235,14 @@ local function CustomGetResourceText(self, res)
         / const.ResourceScale
 
 
-    -- Estimated daily maintenance
+    -- Estimated daily maintenance: average of the last 5 Sols,
+    -- or last Sol's value before any history is recorded
+    local _, _, average_maintenance =
+        resource_overview:GetAveragePerSol(res, 5)
+
     local maintenance =
-        resource_overview:GetEstimatedDailyMaintenance(res)
+        (average_maintenance
+            or resource_overview:GetConsumedByMaintenanceYesterday(res))
         / const.ResourceScale
 
 
