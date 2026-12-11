@@ -19,7 +19,7 @@ return PlaceObj('ModDef', {
 	'author', "robrbe2",
 	'version_major', 1,
 	'version_minor', 2,
-	'version', 30,
+	'version', 31,
 	'lua_revision', 350453,
 	'saved_with_revision', 411514,
 	'code', {
@@ -54,10 +54,10 @@ return PlaceObj('ModDef', {
 		UnderPolymersThreshold = false,
 		UnderRareMetalsThreshold = false,
 	},
-	'saved', 1796982766,
+	'saved', 1796982870,
 	'code_hash', -2752953616614554221,
 	'data_size', 327678,
 	'pdx_id', 163150,
-	'pdx_version', "1",
+	'pdx_version', "2",
 	'steam_id', "3802185577",
 })
